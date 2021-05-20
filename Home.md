@@ -19,14 +19,16 @@
 
 2. QT 5.5.1 
 
-   https://download.qt.io/new_archive/qt/5.5/5.5.1/qt-opensource-windows-x86-msvc2012-5.5.1.exe
+  https://download.qt.io/new_archive/qt/5.5/5.5.1/qt-opensource-windows-x86-msvc2012-5.5.1.exe
 
 # 运行环境
 
-   WIN+INTEL
+  WIN+INTEL
 
 # 优化思路
 
   目前解码到渲染流程中使用的硬件资源如下如下：
+
   解码（GPU）-> NV12数据(显存) -> NV122RGB(CPU)->RGB数据（内存）->OPENGL Graphic （GPU+显存）
+
   只要将NV122RGB->RGB这两个阶段全部在GPU完成，这样整条链路就全部在GPU完成，性能应该可以大幅提升
